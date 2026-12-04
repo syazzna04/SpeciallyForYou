@@ -57,6 +57,7 @@ p{margin-bottom:14px}
 .pol{background:#fff;padding:10px 10px 12px;box-shadow:0 4px 12px rgba(64,54,51,.25)}
 .pol .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--blush),var(--beige));display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--brown);font-size:2rem;border:1px dashed var(--rose)}
 .pol .ph span{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;padding:0 6px;text-align:center}
+.pol .ph{overflow:hidden;position:relative}.pol .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pol .cap{font-family:var(--hand);font-size:1.3rem;text-align:center;margin-top:6px;color:var(--ink)}
 /* notes */
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
@@ -158,11 +159,11 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
   <h2>Our Story</h2>
   <p>A scrapbook of how it all goes, from the beginning to the pages we haven't written yet.</p>
   <div class="tl">
-    <div class="ev"><div class="pol"><div class="ph">✿<span>How our story began</span></div><div class="cap">Where it all started</div></div><h3>How our story began</h3><p>The very first page. The moment everything quietly started.</p></div>
-    <div class="ev"><div class="pol"><div class="ph">♡<span>Our first date</span></div><div class="cap">Our first date</div></div><h3>Our first date</h3><p>Nervous, excited, and a little bit smitten.</p></div>
-    <div class="ev"><div class="pol"><div class="ph">★<span>A day to remember</span></div><div class="cap">A day to remember</div></div><h3>Favourite moments</h3><p>The ones I replay in my head when I need a smile.</p></div>
-    <div class="ev"><div class="pol"><div class="ph">☀<span>Little adventures</span></div><div class="cap">Little adventures</div></div><h3>Little adventures</h3><p>Big or small, they're better with you in them.</p></div>
-    <div class="ev"><div class="pol"><div class="ph">❀<span>My favourite picture of us</span></div><div class="cap">My favourite picture of us</div></div><h3>The memories we've made</h3><p>Every one of them is tucked safely in this notebook.</p></div>
+    <div class="ev"><div class="pol"><div class="ph">✿<span>How our story began</span><img src="start.jpg" alt="How our story began" onerror="this.remove()"></div><div class="cap">Where it all started</div></div><h3>How our story began</h3><p>The very first page. The moment everything quietly started.</p></div>
+    <div class="ev"><div class="pol"><div class="ph">♡<span>Our first date</span><img src="firstdate.jpg" alt="Our first date" onerror="this.remove()"></div><div class="cap">Our first date</div></div><h3>Our first date</h3><p>Nervous, excited, and a little bit smitten.</p></div>
+    <div class="ev"><div class="pol"><div class="ph">★<span>A day to remember</span><img src="favouritemoment.jpg" alt="A day to remember" onerror="this.remove()"></div><div class="cap">A day to remember</div></div><h3>Favourite moments</h3><p>The ones I replay in my head when I need a smile.</p></div>
+    <div class="ev"><div class="pol"><div class="ph">☀<span>Little adventures</span><img src="adventures.jpg" alt="Little adventures" onerror="this.remove()"></div><div class="cap">Little adventures</div></div><h3>Little adventures</h3><p>Big or small, they're better with you in them.</p></div>
+    <div class="ev"><div class="pol"><div class="ph">❀<span>My favourite picture of us</span><img src="memories.jpg" alt="My favourite picture of us" onerror="this.remove()"></div><div class="cap">My favourite picture of us</div></div><h3>The memories we've made</h3><p>Every one of them is tucked safely in this notebook.</p></div>
     <div class="ev"><div class="pol"><div class="ph">✎<span>Pages still blank</span></div><div class="cap">Still to be written…</div></div><h3>Looking forward</h3><p>So many blank pages left. I can't wait to fill them with you.</p></div>
   </div>
 </section>
@@ -181,10 +182,10 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
   <h2>Our Memories</h2>
   <p>Think of these as empty frames waiting for our favourite pictures. Every polaroid is a page I'm proud to have in this notebook.</p>
   <div class="notes" style="grid-template-columns:1fr 1fr">
-    <div class="pol" style="transform:rotate(-2deg)"><div class="ph">♡<span>Our first date</span></div><div class="cap">Our first date</div></div>
-    <div class="pol" style="transform:rotate(2deg)"><div class="ph">✿<span>A day to remember</span></div><div class="cap">A day to remember</div></div>
-    <div class="pol" style="transform:rotate(1.5deg)"><div class="ph">★<span>Just us being us</span></div><div class="cap">Just us being us</div></div>
-    <div class="pol" style="transform:rotate(-1.5deg)"><div class="ph">❀<span>My favourite picture of us</span></div><div class="cap">My favourite picture of us</div></div>
+    <div class="pol" style="transform:rotate(-2deg)"><div class="ph">♡<span>Our first date</span><img src="firstdate2.jpg" alt="Our first date" onerror="this.remove()"></div><div class="cap">Our first date</div></div>
+    <div class="pol" style="transform:rotate(2deg)"><div class="ph">✿<span>A day to remember</span><img src="dayremember.jpg" alt="A day to remember" onerror="this.remove()"></div><div class="cap">A day to remember</div></div>
+    <div class="pol" style="transform:rotate(1.5deg)"><div class="ph">★<span>Just us being us</span><img src="beingus.jpg" alt="Just us being us" onerror="this.remove()"></div><div class="cap">Just us being us</div></div>
+    <div class="pol" style="transform:rotate(-1.5deg)"><div class="ph">❀<span>My favourite picture of us</span><img src="favouritepicture.jpg" alt="My favourite picture of us" onerror="this.remove()"></div><div class="cap">My favourite picture of us</div></div>
   </div>
 </section>
 
