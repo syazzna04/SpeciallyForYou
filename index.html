@@ -21,12 +21,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:500}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--brown)}
 .btn.alt{background:var(--cream);color:var(--brown);border:1.5px solid var(--brown)}
 /* cover */
-#cover{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;position:fixed;inset:0;z-index:50;background:var(--beige);transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .8s;will-change:transform}
+#cover{overflow-y:auto;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;position:fixed;inset:0;z-index:50;background:var(--beige);transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .8s;will-change:transform}
 #cover.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
 .book{position:relative;width:min(92vw,430px);padding:40px 26px 34px 40px;text-align:center;background:var(--blush);border-radius:4px 14px 14px 4px;box-shadow:0 18px 40px rgba(64,54,51,.28),inset 14px 0 0 var(--rose);animation:rise 1.2s ease both}
 .book:before{content:"";position:absolute;inset:14px 14px 14px 30px;border:1.5px dashed rgba(64,54,51,.35);border-radius:3px;pointer-events:none}
 .book h1{font-size:clamp(2.2rem,10vw,3.2rem);line-height:1.1;margin:18px 0 8px;font-style:italic}
-.stamp{position:absolute;top:26px;right:22px;width:74px;transform:rotate(7deg)}
+.stamp{display:block;margin:6px auto 0;width:62px;height:auto;transform:rotate(5deg)}
 .tape{position:absolute;width:90px;height:26px;background:rgba(168,174,153,.7);top:-12px;left:50%;margin-left:-45px;transform:rotate(-3deg)}
 @keyframes rise{from{opacity:0;transform:translateY(30px) rotate(-2deg)}to{opacity:1;transform:none}}
 /* nav */
@@ -119,6 +119,9 @@ iframe{width:100%;border:0;border-radius:12px;position:relative;z-index:1}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
 .float{position:absolute;opacity:.5;font-size:1.6rem;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+#snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;width:48px;height:48px;border-radius:50%;background:var(--cream);border:1.5px solid var(--rose);box-shadow:2px 2px 0 var(--brown);font-size:1.3rem;color:var(--rose);display:flex;align-items:center;justify-content:center}
+#snd.off{color:var(--brown);opacity:.65}
+#snd.off:after{content:"";position:absolute;width:30px;height:2px;background:var(--brown);transform:rotate(-45deg)}
 footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1.4rem;color:var(--brown)}
 @media(min-width:700px){body{font-size:18px}.notes{grid-template-columns:repeat(3,1fr)}section{padding:50px 50px 40px 70px}section:before{left:50px}.torn{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -130,7 +133,7 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
   <div class="book">
     <div class="tape"></div>
     <svg class="stamp" viewBox="0 0 80 96" aria-hidden="true"><rect x="3" y="3" width="74" height="90" fill="#FFF9F0" stroke="#806B61" stroke-width="2" stroke-dasharray="4 3"/><rect x="11" y="11" width="58" height="62" fill="#E8C9C7"/><g fill="#BE8587"><circle cx="40" cy="38" r="9"/><circle cx="29" cy="30" r="8"/><circle cx="51" cy="30" r="8"/><circle cx="29" cy="46" r="8"/><circle cx="51" cy="46" r="8"/></g><circle cx="40" cy="38" r="6" fill="#FFF9F0"/><text x="40" y="87" font-size="8" text-anchor="middle" fill="#806B61" font-family="monospace">WITH LOVE</text></svg>
-    <p class="mono" style="margin-top:62px">Our anniversary edition</p>
+    <p class="mono" style="margin-top:14px">Our anniversary edition</p>
     <h1>For You, With Love.</h1>
     <p style="font-size:1.05rem">A little notebook full of us.</p>
     <p class="hand">Made with love, just for you. ♡</p>
@@ -147,10 +150,11 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
 <section id="note" class="fade" data-pg="1">
   <div class="tape"></div><span class="float" style="right:18px;top:14px">✿</span>
   <p class="mono">Page one</p>
-  <h2>Hey, you.</h2>
-  <p>So… I made you a website. Yes, really. I wanted to put together a little corner of the internet that is just ours: some memories, some thoughts, a few letters, and a couple of games so you can't say I didn't make it fun.</p>
-  <p>I'm not the best at saying everything out loud, and sometimes the words come out wrong or not at all. So I wrote it down instead. Take your time with it, scroll slowly, and open everything.</p>
-  <p class="hand">Hope it makes you smile. ♡</p>
+  <h2 style="font-size:clamp(1.5rem,6vw,2.1rem)">Pssttt… this one’s for you, my cayanggg! ♡</h2>
+  <p>Soooo, I made you a little website here. Yes, your girl actually did it HAHAHA. I wanted to create a little corner just for us, filled with our memories, random thoughts, little letters and a few games because why not make it fun too?</p>
+  <p>There’s so much I want to tell you, but sometimes I don’t know how to put everything into words. So, I thought I’d put them all in here instead.</p>
+  <p>Take your time going through everything, okay Cayanggg? Scroll slowly, open everything and enjoy your little surprise.</p>
+  <p class="hand">I made all of this with lots of love, just for you. ♡</p>
 </section>
 
 <section id="story" class="fade" data-pg="2">
@@ -180,7 +184,7 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
   <div class="tape"></div>
   <p class="mono">Photo pages</p>
   <h2>Our Memories</h2>
-  <p>Think of these as empty frames waiting for our favourite pictures. Every polaroid is a page I'm proud to have in this notebook.</p>
+  <p>Little moments, silly pictures and memories that mean so much to me. Here's a little collection of us, just the way I want to remember them. ♡</p>
   <div class="notes" style="grid-template-columns:1fr 1fr">
     <div class="pol" style="transform:rotate(-2deg)"><div class="ph">♡<span>Our first date</span><img src="firstdate2.jpg" alt="Our first date" onerror="this.remove()"></div><div class="cap">Our first date</div></div>
     <div class="pol" style="transform:rotate(2deg)"><div class="ph">✿<span>A day to remember</span><img src="dayremember.jpg" alt="A day to remember" onerror="this.remove()"></div><div class="cap">A day to remember</div></div>
@@ -269,6 +273,7 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
   </div>
 </section>
 <footer>The end… for now. ♡</footer>
+<button id="snd" aria-label="Sound on or off">♪</button>
 </main>
 
 <script>
@@ -277,8 +282,119 @@ footer{text-align:center;padding:10px 0 40px;font-family:var(--hand);font-size:1
 var $=function(i){return document.getElementById(i)};
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* Soft sound effects, made live in the browser (no audio files) */
+var AC=null,muted=false;
+var MASTER=null;
+function actx(){
+  try{
+    if(!AC){
+      var C=window.AudioContext||window.webkitAudioContext;
+      if(C){
+        AC=new C();
+        MASTER=AC.createGain();MASTER.gain.value=.9;
+        var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4000;
+        var dl=AC.createDelay();dl.delayTime.value=.3;
+        var fb=AC.createGain();fb.gain.value=.38;
+        var wet=AC.createGain();wet.gain.value=.22;
+        MASTER.connect(lp);lp.connect(AC.destination);
+        lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination);
+      }
+    }
+    if(AC&&AC.state==="suspended")AC.resume();
+  }catch(e){}
+  return AC;
+}
+/* soft paper sounds (filtered noise) and tiny music-box chimes */
+function paper(dur,vol,n){
+  var a=actx();if(!a||muted)return;
+  var t=a.currentTime,len=Math.ceil(a.sampleRate*dur),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  var src=a.createBufferSource();src.buffer=buf;
+  var bp=a.createBiquadFilter();bp.type="bandpass";bp.frequency.value=3000;bp.Q.value=.6;
+  var hp=a.createBiquadFilter();hp.type="highpass";hp.frequency.value=1000;
+  var g=a.createGain();g.gain.setValueAtTime(0.0001,t);
+  n=n||4;var step=dur/n;
+  for(var k=0;k<n;k++){
+    g.gain.linearRampToValueAtTime(vol*(.35+Math.random()*.65),t+k*step+.015);
+    g.gain.linearRampToValueAtTime(vol*.08,t+k*step+step*.8);
+  }
+  g.gain.linearRampToValueAtTime(0.0001,t+dur);
+  src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(a.destination);
+  src.start(t);src.stop(t+dur+.02);
+}
+/* soft felt-piano note: gentle attack, long quiet decay, warm harmonics */
+function piano(f,at,vol){
+  var a=actx();if(!a||muted||!MASTER)return;
+  var t=a.currentTime+at;vol=vol||.03;
+  [[1,1,3.2],[2,.3,1.6],[3,.1,.9],[4,.04,.5]].forEach(function(p){
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="sine";o.frequency.setValueAtTime(f*p[0],t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(vol*p[1],t+.014);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+p[2]);
+    o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+p[2]+.05);
+  });
+}
+/* warm ambient pad: slow swell, slow fade, softly detuned */
+function pad(fs,at,dur,vol){
+  var a=actx();if(!a||muted||!MASTER)return;
+  var t=a.currentTime+at,lp=a.createBiquadFilter();
+  lp.type="lowpass";lp.frequency.value=800;lp.connect(MASTER);
+  fs.forEach(function(f){[-5,5].forEach(function(c){
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="triangle";o.frequency.value=f;o.detune.value=c;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(vol,t+dur*.4);
+    g.gain.linearRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.05);
+  })});
+}
+var HB=null;
+/* last page: plays Honeybee.mp3 from the same folder; falls back to a soft ambient sound if the file is missing */
+function honey(){
+  if(muted)return;
+  try{
+    var a=new Audio("Honeybee.mp3");HB=a;a.volume=0;
+    a.addEventListener("error",function(){HB=null;sfx("sparkle")});
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
+    var v=0,iv=setInterval(function(){v+=.05;if(v>=.7){v=.7;clearInterval(iv)}try{a.volume=v}catch(e){}},120);
+  }catch(e){sfx("sparkle")}
+}
+var PENT=[523,587,659,784,880,988];
+function sfx(n){
+  if(muted)return;
+  var k;
+  switch(n){
+    /* scrapbook paper */
+    case "tap":paper(.07,.025,1);break;
+    case "flip":paper(.09,.03,1);break;
+    case "wrong":paper(.12,.02,1);break;
+    case "open":paper(.65,.04,6);break;
+    /* opening the notebook: page turn, then a warm glow and two soft piano notes */
+    case "chime":paper(.8,.045,6);setTimeout(function(){paper(.55,.035,4)},650);break;
+    /* quiz */
+    case "qa":piano([392,440,523,587,659][Math.floor(Math.random()*5)],0,.032);break;
+    case "qend":[523,659,784].forEach(function(f,i){piano(f,i*.24,.03)});pad([262,330,392],.2,3,.01);break;
+    /* memory match: soft piano climbing with each pair */
+    case "mpair":k=PENT[Math.max(0,found-1)%PENT.length];piano(k,0,.034);piano(k*1.5,.2,.022);break;
+    case "mwin":pad([262,330,392],0,3.2,.013);[523,659,784,1047].forEach(function(f,i){piano(f,i*.2,.03)});break;
+    /* catch my heart: whisper-soft notes; winning = a gentle rising phrase with a warm glow */
+    case "hcatch":piano([784,880,988,1175,1319][Math.floor(Math.random()*5)],0,.02);break;
+    case "hend":pad([262,392,523],0,3,.014);[523,659,784,1047,1319,1568].forEach(function(f,i){piano(f,i*.13,.026)});break;
+    /* final surprise: slow ambient glow with a few sparse, tender piano notes */
+    case "sparkle":pad([131,196,247,330],0,8,.014);[[659,.7],[784,1.8],[988,3],[880,4.3],[1047,5.5]].forEach(function(x){piano(x[0],x[1],.026)});break;
+  }
+}
+$("snd").onclick=function(){
+  muted=!muted;$("snd").classList.toggle("off",muted);
+  if(HB){try{if(muted)HB.pause();else HB.play()}catch(e){}}
+  if(!muted){actx();sfx("chime")}
+};
+[].slice.call(document.querySelectorAll("nav a")).forEach(function(a){a.addEventListener("click",function(){sfx("tap")})});
+
 /* Cover */
 $("openBtn").onclick=function(){
+  actx();sfx("chime");
   $("cover").classList.add("gone");
   setTimeout(function(){$("cover").style.display="none"},1100);
   document.body.style.overflow="";
@@ -315,13 +431,13 @@ var nb=$("notes");
 notes.forEach(function(n){
   var b=document.createElement("button");b.className="note";b.setAttribute("aria-label","Reveal note");
   b.innerHTML='<span>'+n[0]+'</span><small>tap ♡</small>';var f=false;
-  b.onclick=function(){f=!f;b.firstChild.textContent=f?n[1]:n[0];b.lastChild.textContent=f?"tap to flip back":"tap ♡"};
+  b.onclick=function(){sfx("tap");f=!f;b.firstChild.textContent=f?n[1]:n[0];b.lastChild.textContent=f?"tap to flip back":"tap ♡"};
   nb.appendChild(b);
 });
 
 /* Envelopes */
 [].slice.call(document.querySelectorAll(".envbtn")).forEach(function(b){
-  b.onclick=function(){var e=b.parentNode;var o=e.classList.toggle("open");b.setAttribute("aria-expanded",o);
+  b.onclick=function(){var e=b.parentNode;var o=e.classList.toggle("open");b.setAttribute("aria-expanded",o);sfx(o?"open":"tap");
     if(o)setTimeout(function(){e.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})},350)};
 });
 
@@ -333,14 +449,14 @@ var qi=0,score=0;
 function showQ(){
   if(qi>=Q.length){
     var msgs=["Okay, there are no wrong answers here. We're clearly a team. ♡","Either way, I'd pick you every time. ♡","Plot twist: we both win. ♡"];
-    $("qn").textContent="All done!";$("qt").textContent="";$("qo").innerHTML="";
+    sfx("qend");$("qn").textContent="All done!";$("qt").textContent="";$("qo").innerHTML="";
     $("qr").textContent=msgs[Math.floor(Math.random()*msgs.length)]+" ("+score+" said 'me' out of "+Q.length+")";
     $("qo").innerHTML='<button class="opt" id="qa">Play again</button>';$("qa").onclick=function(){qi=0;score=0;$("qr").textContent="";showQ()};return;}
   $("qn").textContent="Question "+(qi+1)+" of "+Q.length;$("qt").textContent=Q[qi];
   $("qo").innerHTML="";
   ["Me","You","Both of us","Neither (we're equal)"].forEach(function(t,i){
     var b=document.createElement("button");b.className="opt";b.textContent=t;
-    b.onclick=function(){if(i===0)score++;$("qr").textContent=["Interesting choice… ♡","Noted. ♡","Hehe, we'll discuss this later. ♡","Fair enough. ♡"][i];qi++;setTimeout(showQ,600)};
+    b.onclick=function(){sfx("qa");if(i===0)score++;$("qr").textContent=["Interesting choice… ♡","Noted. ♡","Hehe, we'll discuss this later. ♡","Fair enough. ♡"][i];qi++;setTimeout(showQ,600)};
     $("qo").appendChild(b)});
 }
 showQ();
@@ -355,12 +471,12 @@ function build(){
     c.innerHTML='<div><span class="f">?</span><span class="b">'+s+'</span></div>';
     c.onclick=function(){
       if(lock||c.classList.contains("flip"))return;
-      c.classList.add("flip");open.push({c:c,s:s});
+      c.classList.add("flip");sfx("flip");open.push({c:c,s:s});
       if(open.length===2){
         moves++;$("mv").textContent="Moves: "+moves;lock=true;
-        if(open[0].s===open[1].s){open[0].c.classList.add("done");open[1].c.classList.add("done");open=[];lock=false;found++;
-          if(found===sym.length)$("mres").textContent="You found every match in "+moves+" moves! Just like us, we always find our way to each other. ♡";}
-        else setTimeout(function(){open[0].c.classList.remove("flip");open[1].c.classList.remove("flip");open=[];lock=false},800);
+        if(open[0].s===open[1].s){open[0].c.classList.add("done");open[1].c.classList.add("done");setTimeout(function(){sfx("mpair")},350);open=[];lock=false;found++;
+          if(found===sym.length)setTimeout(function(){sfx("mwin")},700);if(found===sym.length)$("mres").textContent="You found every match in "+moves+" moves! Just like us, we always find our way to each other. ♡";}
+        else setTimeout(function(){sfx("wrong");open[0].c.classList.remove("flip");open[1].c.classList.remove("flip");open=[];lock=false},800);
       }};
     $("mg").appendChild(c)});
 }
@@ -369,7 +485,7 @@ $("mr").onclick=build;build();
 /* Game 3: catch hearts */
 var cs=0,ct=20,run=false,spawnT,tickT;
 $("cb").onclick=function(){
-  if(run)return;cs=0;ct=20;run=true;$("cres").textContent="";$("arena").innerHTML="";
+  if(run)return;sfx("tap");cs=0;ct=20;run=true;$("cres").textContent="";$("arena").innerHTML="";
   $("cs").textContent="Score: 0";$("ct").textContent="Time: 20";$("cb").textContent="Playing…";
   spawnT=setInterval(spawn,650);
   tickT=setInterval(function(){ct--;$("ct").textContent="Time: "+ct;if(ct<=0)end()},1000);
@@ -378,17 +494,18 @@ function spawn(){
   var a=$("arena"),h=document.createElement("span");h.className="fh";h.textContent=["♥","❤","♡"][Math.floor(Math.random()*3)];h.style.color=Math.random()>.5?"#BE8587":"#d46f7a";
   h.style.left=Math.random()*(a.clientWidth-48)+"px";h.style.top="-48px";a.appendChild(h);
   var y=-48,sp=1.6+Math.random()*1.4,hit=false;
-  function catchIt(e){e.preventDefault();if(hit||!run)return;hit=true;cs++;$("cs").textContent="Score: "+cs;h.remove()}
+  function catchIt(e){e.preventDefault();if(hit||!run)return;hit=true;sfx("hcatch");cs++;$("cs").textContent="Score: "+cs;h.remove()}
   h.addEventListener("pointerdown",catchIt);
   (function fall(){if(hit||!h.parentNode)return;y+=sp;h.style.top=y+"px";if(y>a.clientHeight)h.remove();else requestAnimationFrame(fall)})();
 }
 function end(){
-  clearInterval(spawnT);clearInterval(tickT);run=false;$("cb").textContent="Play again ♡";$("arena").innerHTML="";
+  clearInterval(spawnT);clearInterval(tickT);run=false;sfx("hend");$("cb").textContent="Play again ♡";$("arena").innerHTML="";
   $("cres").textContent=cs>=12?"You caught "+cs+" hearts! You already have mine, though. ♡":"You caught "+cs+" hearts! Practice makes perfect, you've already caught the one that matters. ♡";
 }
 
 /* Final surprise */
 $("sb").onclick=function(){
+  honey();
   $("msg").classList.add("show");$("sb").textContent="Love you ♡";
   if(!reduce){var cs=["✿","♡","★","❀"];
     for(var i=0;i<22;i++)(function(i){setTimeout(function(){
